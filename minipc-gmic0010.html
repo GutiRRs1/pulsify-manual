@@ -157,6 +157,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(
   .welcome .wlogo{width:min(62vw,240px)}
   .welcome .wt{font-size:clamp(32px,9.5vw,40px)}
   .welcome .wd{font-size:16px}
+  .app.welc{padding-bottom:8px}
   .ph{padding:9px 12px;gap:8px}
   .tools select,.tools button{min-height:32px;font-size:12px;padding:0 11px}
   .tools select{padding-right:28px;background-position:calc(100% - 15px) 13px,calc(100% - 10px) 13px}
@@ -211,10 +212,15 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(
 .wlogo{display:block;width:clamp(190px,22vw,300px);height:auto}
 .wt{margin:clamp(22px,4vh,40px) 0 0;font-size:clamp(32px,3.6vw,47px);line-height:1.05;color:var(--azul-noche)}
 .wt span{color:var(--azul-brillante)}
+.wsub{margin:14px 0 0;font-family:var(--f-t);font-weight:500;font-size:clamp(19px,1.7vw,23px);line-height:1.1;color:var(--azul-marca)}
+/* welcome screen: only the stepper on top (no logo/subtitle) and only «Comenzar» (no pager below) */
+.app.welc .brand{display:none}
+.app.welc .navbar{display:none}
 .wd{margin:16px 0 0;font-size:clamp(15px,1.3vw,18px);line-height:1.35;color:var(--azul-marca);max-width:44ch}
 .wgo{margin-top:clamp(22px,4vh,34px)}
 .panels.wel .wlogo,.panels.wel .wt,.panels.wel .wd,.panels.wel .wgo{animation:wup .8s cubic-bezier(.2,.8,.2,1) both}
-.panels.wel .wt{animation-delay:.12s}.panels.wel .wd{animation-delay:.22s}.panels.wel .wgo{animation-delay:.32s}
+.panels.wel .wsub{animation:wup .8s cubic-bezier(.2,.8,.2,1) .17s both}
+.panels.wel .wt{animation-delay:.1s}.panels.wel .wd{animation-delay:.24s}.panels.wel .wgo{animation-delay:.32s}
 @keyframes wup{from{opacity:0;transform:translateY(14px)}}
 @keyframes draw{0%{stroke-dashoffset:1}45%,62%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
 @keyframes orb{from{transform:translate(0,0)}to{transform:translate(-3%,4%)}}
@@ -274,7 +280,8 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(
         </div>
         <div class="wbody">
           <img class="wlogo" id="welLogo" alt="Pulsify" width="320" height="120">
-          <h2 class="wt" id="welT">¡Bienvenido a <span>Pulsify!</span></h2>
+          <h2 class="wt" id="welT">Manual de <span>instalación y uso</span></h2>
+          <p class="wsub">¡Bienvenido a Pulsify!</p>
           <p class="wd">Gracias por usar Pulsify. Este es tu instructivo de instalación y operación: te guía paso a paso para instalar la Mini PC y usar tus micrófonos cada día.</p>
           <button class="btn go wgo" id="welGo"><span>Comenzar</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
@@ -1100,7 +1107,7 @@ const CAM={
 };
 const SECTIONS=[
   {t:'Bienvenida', chip:'Introducción', steps:[
-    {show:'pc', welcome:true, t:'¡Bienvenido a Pulsify!', d:'Gracias por usar Pulsify. Este es tu instructivo de instalación y operación: te guía paso a paso para instalar la Mini PC y usar tus micrófonos cada día.', dur:1200, cam:'pc'}]},
+    {show:'pc', welcome:true, t:'Manual de instalación y uso', d:'Gracias por usar Pulsify. Este es tu instructivo de instalación y operación: te guía paso a paso para instalar la Mini PC y usar tus micrófonos cada día.', dur:1200, cam:'pc'}]},
   {t:'Componentes del equipo', chip:'Antes de iniciar', intro:'Valida que el kit esté completo.', steps:[
     {show:'pc', n:'1', t:'Mini PC', d:'La computadora que se instala en la tienda.', cam:'pc', glow:['pc']},
     {show:'pc charger', n:'1', t:'Cargador', d:'Se conecta a la Mini PC y a la corriente eléctrica.', cam:'charger', glow:['charger']},
@@ -1193,14 +1200,14 @@ function renderSection(si){
       <div class="n">${s.warn?ICON.warn:esc(s.n||ki+1)}</div><div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p></div><i class="bar"></i></article>`; }).join('')
     +(si===SECTIONS.length-1?`<p class="cyc mono">apagar → conectar al USB de la Mini PC → dejar toda la noche → desconectar → encender → usar en la jornada</p>`:'');
 }
-const panelsEl=document.querySelector('.panels'), welEl=$('welcome');
+const panelsEl=document.querySelector('.panels'), welEl=$('welcome'), appEl=document.querySelector('.app');
 $('welLogo').src=document.querySelector('.brand img').src;
 $('welGo').addEventListener('click',()=>go(cur+1));
 $('dotsfx').innerHTML=Array.from({length:22},(_,i)=>{ const r=(k)=>((Math.sin(i*12.9898+k*78.233)*43758.5453)%1+1)%1;
   return `<i style="--x:${(r(1)*100).toFixed(1)}%;--s:${(3+r(2)*6).toFixed(1)}px;--t:${(9+r(3)*10).toFixed(1)}s;--dl:${(-r(4)*18).toFixed(1)}s;--o:${(.25+r(5)*.45).toFixed(2)};--h:${(260+r(6)*420).toFixed(0)}px;--c:${r(7)>.5?'#b0d3f5':'#0070e0'}"></i>`; }).join('');
 function markUI(){
   const s=SEQ[cur]; if(s.si!==shownSec) renderSection(s.si);
-  const wel=!!s.welcome; if(panelsEl.classList.contains('wel')!==wel){ panelsEl.classList.toggle('wel',wel); welEl.setAttribute('aria-hidden',String(!wel)); welEl.inert=!wel;
+  const wel=!!s.welcome; if(panelsEl.classList.contains('wel')!==wel){ panelsEl.classList.toggle('wel',wel); appEl.classList.toggle('welc',wel); welEl.setAttribute('aria-hidden',String(!wel)); welEl.inert=!wel;
     document.querySelectorAll('.panels>.panel').forEach(p=>p.inert=wel); }
   document.querySelectorAll('#steps .card').forEach(c=>{ const g=+c.dataset.g; c.classList.toggle('done',g<cur); c.classList.toggle('up',g>cur);
     const on=g===cur; if(on&&!c.classList.contains('on')){ c.classList.remove('on'); void c.offsetWidth; } c.classList.toggle('on',on);
