@@ -1024,6 +1024,7 @@ const RING={
   power:()=>({p:V(33,27.1,56.8),n:V(0,0,1),size:10}), usbFront:()=>({p:V(-14.5,25.9,56.4),n:V(0,0,1),size:11}),
   nodePort:()=>({p:V(-80,14,-194.6),n:V(0,0,1),size:11}), socket:()=>({p:V(255.1,101.6,-150),n:V(-1,0,0),size:15}),
   switch:micLocal(9.2,5,10.6,V(0,0,1)), led:micLocal(13.1,5,10.6,V(0,0,1)),
+  swLed:()=>({...micLocal(11.15,5,10.6,V(0,0,1))(),size:7.6}),   /* one larger ring around both the switch and the LED */
 };
 
 /* ================= per-step visibility: fade out what the step doesn't need =================
@@ -1125,7 +1126,7 @@ const SECTIONS=[
     {show:'pc m2', t:'Conéctalo a la Mini PC', d:'En uno de los puertos USB de la Mini PC.', set:{cap:1,pose:'usb'}, seq:[['cap'],['pose']], dur:4400, cam:'usb', rings:['usbFront']},
     {show:'pc m2', t:'Déjalo toda la noche', d:'Se queda conectado hasta el inicio de la jornada siguiente.', set:{night:1,dawn:1}, seq:[['night'],['dawn']], dur:4400, cam:'usb', glow:['mic2']},
     {show:'pc m2', t:'Desconéctalo de la Mini PC', d:'Al iniciar la jornada, retira el micrófono del puerto USB.', set:{night:0,dawn:0,pose:'desk',cap:0}, seq:[['night','dawn'],['pose'],['cap']], dur:4400, cam:'usb', glow:['mic2']},
-    {show:'m2', t:'Enciéndelo', d:'Sube la pestañita y verifica que el LED parpadee 3 veces en rojo.', set:{on:1}, dur:1300, blink:true, cam:'sw', rings:['switch','led']},
+    {show:'m2', t:'Enciéndelo', d:'Sube la pestañita y verifica que el LED parpadee 3 veces en rojo.', set:{on:1}, dur:1300, blink:true, cam:'sw', rings:['swLed']},
     {show:'m2 shirt', t:'Colócatelo', d:'Engánchalo con el ganchito a la playera y úsalo toda la jornada.', set:{pose:'shirt'}, dur:3400, cam:'shirt', glow:['clip','shirt']}]},
 ];
 /* flatten + precompute the state before/after every step */
