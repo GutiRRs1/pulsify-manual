@@ -181,13 +181,15 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(
   .steps::-webkit-scrollbar{width:4px}
   .steps::-webkit-scrollbar-thumb,.steps::-webkit-scrollbar-thumb:hover{border-width:0}
   .card{padding:12px;gap:10px;grid-template-columns:34px minmax(0,1fr)}
-  .ph h2{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-  .ph{padding:14px 14px;gap:10px}
+  /* section titles are never cut: the chip is compact and a long title wraps to a second line */
+  .ph h2{font-size:15px;line-height:1.15;min-width:0;text-wrap:balance}
+  .ph{padding:10px 14px;gap:8px}
+  .chip{flex:none;height:24px;padding:0 10px;font-size:10px}
 }
 .mnow{display:none}
 .mnow i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-family:var(--f-t);font-weight:500;font-size:14px;background:var(--blanco);color:var(--azul-marca)}
 .mnow b{display:block;font-size:16px;line-height:1.1;color:var(--blanco);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mnow span{display:block;margin-top:3px;font-size:12px;color:var(--celeste)}
+.mnow span{display:block;margin-top:3px;font-size:12px;color:var(--celeste);opacity:.6}
 .mnow s{grid-column:1/-1;display:block;height:4px;margin-top:8px;border-radius:9999px;background:rgba(176,211,245,.2);overflow:hidden;text-decoration:none}
 .mnow u{display:block;height:100%;width:0;border-radius:inherit;background:var(--celeste);transition:width .5s cubic-bezier(.2,.8,.2,1)}
 /* welcome card: covers both panels on the first step */
